@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening Tool</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        textarea {
+            width: 350px;
+            height: 120px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📄 Resume Screening Tool</h1>
+
+    <h3>Paste Resume Text</h3>
+    <textarea id="resume" placeholder="Paste Resume Here"></textarea>
+
+    <h3>Paste Job Description</h3>
+    <textarea id="job"></textarea>
+
+    <br>
+    <button onclick="analyze()">Analyze</button>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+function analyze() {
+    let resume = document.getElementById("resume").value.toLowerCase();
+    let job = document.getElementById("job").value.toLowerCase();
+
+    let resumeWords = resume.split(/\s+/);
+    let jobWords = job.split(/\s+/);
+
+    let matchCount = 0;
+
+    jobWords.forEach(word => {
+        if (resumeWords.includes(word)) {
+            matchCount++;
+        }
+    });
+
+    let score = (matchCount / jobWords.length) * 100;
+    score = score.toFixed(2);
+
+    let resultText = "";
+
+    if (score > 60) {
+        resultText = "✅ Selected (Good Match)";
+    } else {
+        resultText = "❌ Not Selected (Low Match)";
+    }
+
+    document.getElementById("result").innerText =
+        "Match Score: " + score + "%\n" + resultText;
+}
+</script>
+
+</body>
+</html>
